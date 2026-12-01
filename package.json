@@ -1,0 +1,36 @@
+{
+  "name": "orbita-doble",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node --env-file-if-exists=.env --watch backend/src/main.js --dev",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env backend/src/main.js",
+    "test": "node --test --test-concurrency=1",
+    "backup": "node --env-file-if-exists=.env scripts/backup.mjs",
+    "test:browser": "npm run build && node scripts/verify-browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "@fontsource/dm-sans": "^5.2.0",
+    "@fontsource/space-mono": "^5.2.0",
+    "argon2": "^0.44.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "lucide-react": "^0.468.0",
+    "otpauth": "^9.4.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1",
+    "vite": "^7.2.0"
+  }
+}
